@@ -73,7 +73,7 @@ export default function AdminScreen() {
         setShowForm(false);
         loadNotices();
       } else {
-        setFormError(res.message || 'Could not post notice.');
+        setFormError('Could not post notice.');
       }
     } catch (err: any) {
       setFormError(err.message || 'Something went wrong. Please try again.');
