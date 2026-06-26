@@ -79,7 +79,7 @@ export default function CommunityScreen() {
         // Refresh donor list so the new registration shows up
         communityApi.donors().then(r => { if (r.success) setDonors(r.donors); }).catch(() => {});
       } else {
-        setRegisterError(res.message || 'Could not register as donor. Please try again.');
+        setRegisterError('Could not register as donor. Please try again.');
       }
     } catch (err: any) {
       setRegisterError(err.message || 'Please log in to register as a blood donor.');

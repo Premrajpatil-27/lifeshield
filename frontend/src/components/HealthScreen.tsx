@@ -206,7 +206,7 @@ export default function HealthScreen() {
       if (analyzeRes.success) {
         setReportAnalysis(analyzeRes.analysis);
       } else {
-        setUploadError(analyzeRes.message || 'Analysis failed.');
+      setUploadError('Analysis failed.');
       }
     } catch (err: any) {
       setUploadError(err.message || 'Something went wrong. Please check your connection and try again.');
