@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --emergency: #DC2626;
+  --health: #16A34A;
+  --medical: #2563EB;
+  --alert: #EA580C;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  @apply bg-gray-50 text-gray-900;
+}
+
+.dark body {
+  @apply bg-gray-950 text-gray-100;
+}
+
+.sos-btn {
+  @apply flex flex-col items-center justify-center gap-2 rounded-2xl p-5 font-bold text-white shadow-lg active:scale-95 transition-transform cursor-pointer select-none;
+  min-height: 110px;
+}
+
+.feature-card {
+  @apply bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer;
+}
+
+.section-title {
+  @apply text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1;
+}
+
+.section-sub {
+  @apply text-sm text-gray-500 dark:text-gray-400 mb-6;
+}
+
+.pill {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+}
+
+.nav-item {
+  @apply flex flex-col items-center gap-1 py-2 px-3 rounded-xl text-xs font-medium transition-colors;
+}
+
+.nav-item.active {
+  @apply text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/20;
+}
+
+.nav-item:not(.active) {
+  @apply text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300;
+}
+
+.doc-card {
+  @apply flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm;
+}
+
+.member-card {
+  @apply bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm;
+}
+
+.readiness-bar {
+  @apply h-3 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden;
+}
+
+.readiness-fill {
+  @apply h-full rounded-full transition-all duration-700;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.sos-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 1rem;
+  background: #DC2626;
+  animation: pulse-ring 1.5s ease-out infinite;
+  z-index: -1;
+}
